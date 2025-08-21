@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chilli Beans | Roteiro de Entrevista</title>
+  <style>
+    :root{
+      --bg:#0f0f10; --card:#151518; --ink:#f5f5f7; --muted:#a9abb3; --brand:#e4002b; --ok:#2ecc71; --warn:#f1c40f; --bad:#e74c3c;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+    .wrap{max-width:1000px;margin:40px auto;padding:24px}
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#7b061d);display:grid;place-items:center;box-shadow:0 8px 30px rgba(228,0,43,.35)}
+    .logo-mark span{font-weight:800;font-size:18px}
+    h1{font-size:28px;margin:0}
+    .badge{background:#1b1b1f;color:#fff;border:1px solid #2a2a2f;padding:6px 10px;border-radius:999px;font-size:12px}
+    .card{background:var(--card);border:1px solid #222326;border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .grid{display:grid;gap:16px}
+    @media(min-width:780px){.grid{grid-template-columns:1fr 1fr}}
+    h2{font-size:18px;margin:6px 0 12px 0;color:#fff}
+    .q{border:1px solid #27282d;border-radius:16px;padding:14px 14px 2px 14px;margin-bottom:12px;background:#17181c}
+    .q h3{font-size:16px;margin:0 0 8px 0}
+    .opt{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:8px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+    .opt input{margin-top:3px}
+    .opt:hover{background:#1d1f25;border-color:#2a2c33}
+    .section{margin-top:16px}
+    .pill{display:inline-block;font-size:11px;border:1px solid #2a2a2f;padding:4px 8px;border-radius:999px;color:var(--muted)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    button{background:var(--brand);color:#fff;border:0;padding:12px 16px;border-radius:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(228,0,43,.35)}
+    button.secondary{background:#1f2025;color:#e6e6ea;border:1px solid #2a2a2f;box-shadow:none}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .result{margin-top:22px}
+    .score-grid{display:grid;gap:10px}
+    @media(min-width:780px){.score-grid{grid-template-columns:repeat(3,1fr)}}
+    .meter{background:#141519;border:1px solid #23242a;border-radius:14px;padding:12px}
+    .bar{height:10px;background:#25262c;border-radius:8px;overflow:hidden;margin-top:6px}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#ff7043)}
+    .flag{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px dashed #3a3b42;border-radius:12px}
+    .flag.bad{border-color:var(--bad)}
+    .flag.warn{border-color:var(--warn)}
+    .flag.good{border-color:var(--ok)}
+    .per-q{margin-top:18px}
+    .per-q .entry{border:1px solid #2a2b31;background:#15161b;border-radius:14px;padding:12px;margin:10px 0}
+    .muted{color:var(--muted)}
+    .footer-note{font-size:12px;color:var(--muted);margin-top:6px}
+    .sticky-top{position:sticky;top:0;background:var(--bg);padding:12px 0 0 0;z-index:3}
+    .required{color:#ffcf33;font-size:12px;margin-left:6px}
+    .legend{display:flex;gap:8px;flex-wrap:wrap}
+    .legend .pill{border-color:#3a3a42}
+    @media print{
+      body{background:#fff;color:#000}
+      .card{box-shadow:none;border-color:#ddd}
+      button,.sticky-top,.actions{display:none!important}
+      .q{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="sticky-top">
+      <header>
+        <div class="logo">
+          <div class="logo-mark"><span>CB</span></div>
+          <div>
+            <h1>Roteiro de Entrevista — Chilli Beans</h1>
+            <div class="legend">
+              <span class="pill">Questionario Chilli</span>
+              <span class="pill">15 perguntas ▶ perfil automático</span>
+            </div>
+          </div>
+        </div>
+        <span class="badge">Versão 1.0</span>
+      </header>
+      <div class="card">
+        <p style="margin:0">Marque uma opção por pergunta.</p>
+      </div>
+    </div>
+
+    <form id="form" class="section">
+       <!-- Seções -->
+      <div class="grid">
+        <div class="card">
+          <h2></h2>
+
+          <!-- 1 -->
+          <div class="q" data-q="1">
+            <h3>1) Conte uma situação em que você errou em um trabalho anterior. O que fez para resolver?</h3>
+            <label class="opt"><input type="radio" name="q1" value="a" data-impact="honest:2,aprend:2" data-comment="Assume erro e descreve correção objetiva (accountability)."/>Eu explico o erro, assumo a responsabilidade e mostro o que mudei para não repetir.</label>
+            <label class="opt"><input type="radio" name="q1" value="b" data-impact="honest:1" data-comment="Minimiza o erro; pode evitar responsabilidade."/>Digo que não foi bem um erro, foi falta de sorte/entendimento dos outros.</label>
+            <label class="opt"><input type="radio" name="q1" value="c" data-impact="honest:0" data-comment="Evita o tema; baixa transparência."/>Prefiro não falar sobre erros passados.</label>
+            <label class="opt"><input type="radio" name="q1" value="d" data-impact="honest:1,aprend:1" data-comment="Reconhece erro mas sem plano claro de melhoria."/>Cito um erro, peço desculpas e sigo em frente sem muita mudança.
+            </label>
+          </div>
+
+          <!-- 2 -->
+          <div class="q" data-q="2">
+            <h3>2) Se um cliente esquecesse um óculos caro na loja e ninguém tivesse visto, o que você faria?</h3>
+            <label class="opt"><input type="radio" name="q2" value="a" data-impact="etica:3,honest:3,cliente:1" data-flag="good:Zelo por patrimônio e protocolo." data-comment="Registra o item, informa a gerência e segue o procedimento de achados e perdidos."/>Registo e entrego ao gerente seguindo o protocolo da loja.</label>
+            <label class="opt"><input type="radio" name="q2" value="b" data-impact="etica:-3,honest:-3" data-flag="bad:Alto risco ético." data-comment="Apropriação indevida é desclassificante."/>Se ninguém viu, eu poderia ficar com ele.</label>
+            <label class="opt"><input type="radio" name="q2" value="c" data-impact="etica:1" data-comment="Boa intenção, mas sem procedimento claro."/>Guardaria comigo e esperaria o cliente voltar.</label>
+            <label class="opt"><input type="radio" name="q2" value="d" data-impact="etica:2,cliente:1" data-comment="Busca ativa pelo dono; pró-cliente."/>Tentaria identificar o dono (nota fiscal, câmeras) e avisaria a gerência.
+            </label>
+          </div>
+
+          <!-- 3 -->
+          <div class="q" data-q="3">
+            <h3>3) O que significa trabalhar em equipe para você?</h3>
+            <label class="opt"><input type="radio" name="q3" value="a" data-impact="time:3,cliente:1" data-comment="Cooperação real e cobertura entre colegas."/>Distribuir tarefas, ajudar quando alguém está sobrecarregado e compartilhar metas.</label>
+            <label class="opt"><input type="radio" name="q3" value="b" data-impact="time:1" data-comment="Visão genérica; baixo comprometimento."/>Cada um faz sua parte e pronto.</label>
+            <label class="opt"><input type="radio" name="q3" value="c" data-impact="time:-1" data-comment="Sinal de individualismo."/>Prefiro trabalhar sozinho, equipe atrapalha.</label>
+            <label class="opt"><input type="radio" name="q3" value="d" data-impact="time:2,vendas:1" data-comment="Colaboração com foco em metas comerciais."/>Trocar abordagens de venda e cobrir horários críticos juntos.</label>
+          </div>
+
+          <!-- 4 -->
+          <div class="q" data-q="4">
+            <h3>4) Se eu perguntasse ao seu último chefe um ponto negativo seu, o que ele diria?</h3>
+            <label class="opt"><input type="radio" name="q4" value="a" data-impact="honest:2,aprend:1" data-comment="Autoconhecimento com plano de ação."/>Sou ansioso com metas, e por isso passei a organizar melhor meu dia.</label>
+            <label class="opt"><input type="radio" name="q4" value="b" data-impact="honest:1" data-comment="Resposta clichê; pouco específica."/>Sou perfeccionista.</label>
+            <label class="opt"><input type="radio" name="q4" value="c" data-impact="honest:0" data-comment="Defensivo; nega pontos a melhorar."/>Acho que ele não teria nada negativo para dizer.</label>
+            <label class="opt"><input type="radio" name="q4" value="d" data-impact="honest:2,time:1" data-comment="Vulnerabilidade produtiva; pede ajuda quando necessário."/>Às vezes peço ajuda demais para garantir que farei certo, e estou treinando mais autonomia.</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2></h2>
+
+          <!-- 5 -->
+          <div class="q" data-q="5">
+            <h3>5) A loja está cheia e dois clientes te chamam ao mesmo tempo. Quem você atende primeiro?</h3>
+            <label class="opt"><input type="radio" name="q5" value="a" data-impact="cliente:2,tempo:2" data-comment="Prioriza urgência e organiza fila."/>Avalio quem tem urgência (ex.: troca rápida) e organizo rapidamente a ordem.</label>
+            <label class="opt"><input type="radio" name="q5" value="b" data-impact="cliente:1" data-comment="Boa intenção, mas pode parecer favorecimento."/>Atendo quem chamou mais alto.</label>
+            <label class="opt"><input type="radio" name="q5" value="c" data-impact="cliente:2,time:1" data-comment="Ótimo uso de equipe; experiência fluida."/>Peço apoio do colega mais próximo e divido o atendimento.</label>
+            <label class="opt"><input type="radio" name="q5" value="d" data-impact="cliente:-1" data-comment="Deixa um cliente sem atenção; ruim."/>Atendo um e ignoro o outro até terminar.
+            </label>
+          </div>
+
+          <!-- 6 -->
+          <div class="q" data-q="6">
+            <h3>6) Um cliente acha o preço caro e ameaça não comprar. O que você faz?</h3>
+            <label class="opt"><input type="radio" name="q6" value="a" data-impact="vendas:3,cliente:2" data-comment="Agrega valor (benefícios/garantia) e oferece alternativa."/>Reforço benefícios, apresento opções na faixa e ofereço experimentar.</label>
+            <label class="opt"><input type="radio" name="q6" value="b" data-impact="vendas:1" data-comment="Defensivo; pode piorar percepção."/>Digo que os preços são tabelados e não posso fazer nada.</label>
+            <label class="opt"><input type="radio" name="q6" value="c" data-impact="etica:-2" data-flag="warn:Promessa de desconto sem política." data-comment="Risco de burlar política comercial."/>Prometo um desconto por fora se ele comprar comigo.
+            </label>
+            <label class="opt"><input type="radio" name="q6" value="d" data-impact="cliente:1" data-comment="Foco no relacionamento; pode perder venda."/>Agradeço e deixo à vontade para voltar outro dia.
+            </label>
+          </div>
+
+          <!-- 7 -->
+          <div class="q" data-q="7">
+            <h3>7) No meio do atendimento, um amigo pede desconto especial. O que você faz?</h3>
+            <label class="opt"><input type="radio" name="q7" value="a" data-impact="etica:3,cliente:2" data-comment="Imparcialidade e respeito ao cliente atual."/>Explico que sigo a política da loja e mantenho foco no cliente em atendimento.</label>
+            <label class="opt"><input type="radio" name="q7" value="b" data-impact="etica:-2" data-flag="warn:Nepotismo comercial." data-comment="Favorecimento prejudica a marca e a equipe."/>Faço um desconto maior por ser amigo.</label>
+            <label class="opt"><input type="radio" name="q7" value="c" data-impact="cliente:1" data-comment="Gerencia prioridades, mas cuidado com tom."/>Peço para aguardar e finalizo o atendimento atual antes de conversar.</label>
+            <label class="opt"><input type="radio" name="q7" value="d" data-impact="cliente:-1" data-comment="Abandona atendimento; experiência ruim."/>Paro o atendimento atual e vou negociar com o amigo.
+            </label>
+          </div>
+
+          <!-- 8 -->
+          <div class="q" data-q="8">
+            <h3>8) O que é “atitude Chilli Beans” para você?</h3>
+            <label class="opt"><input type="radio" name="q8" value="a" data-impact="cultura:3,vendas:1" data-comment="Energia, autenticidade e foco em experiência."/>Atitude, autenticidade, energia para encantar e vender com verdade.</label>
+            <label class="opt"><input type="radio" name="q8" value="b" data-impact="cultura:1" data-comment="Resposta vaga; pouco entendimento de marca."/>Trabalhar e vender bem.</label>
+            <label class="opt"><input type="radio" name="q8" value="c" data-impact="cultura:2,cliente:1" data-comment="Expressa lifestyle e cliente no centro."/>Ser você mesmo, ouvir o cliente e criar conexão.
+            </label>
+            <label class="opt"><input type="radio" name="q8" value="d" data-impact="cultura:0" data-comment="Sem ligação com valores da marca."/>Usar óculos diferentes.
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid section">
+        <div class="card">
+          <h2></h2>
+
+          <!-- 9 -->
+          <div class="q" data-q="9">
+            <h3>9) Você prefere ser amado pelos clientes ou respeitado pela equipe?</h3>
+            <label class="opt"><input type="radio" name="q9" value="a" data-impact="cliente:2" data-comment="Forte orientação ao cliente; atenção ao equilíbrio com o time."/>Amado pelos clientes.</label>
+            <label class="opt"><input type="radio" name="q9" value="b" data-impact="time:2" data-comment="Alinha com colaboração; observe entrega comercial."/>Respeitado pela equipe.</label>
+            <label class="opt"><input type="radio" name="q9" value="c" data-impact="cliente:2,time:2" data-comment="Busca de equilíbrio inteligente."/>Depende: equilíbrio entre clientes e equipe.
+            </label>
+            <label class="opt"><input type="radio" name="q9" value="d" data-impact="cliente:-1,time:-1" data-comment="Indiferença relacional; alerta psicológico."/>Não me importo com nenhum dos dois.
+            </label>
+          </div>
+
+          <!-- 10 -->
+          <div class="q" data-q="10">
+            <h3>10) Você já bateu sua meta no mês, mas um colega está muito abaixo. O que faz?</h3>
+            <label class="opt"><input type="radio" name="q10" value="a" data-impact="time:2,vendas:2,cultura:1" data-comment="Mentalidade de time e loja."/>Ajudo com técnicas/fluxo e, se possível, repasso oportunidades.</label>
+            <label class="opt"><input type="radio" name="q10" value="b" data-impact="vendas:1" data-comment="Individualismo competitivo; pode afetar clima."/>Sigo nas minhas vendas, cada um por si.</label>
+            <label class="opt"><input type="radio" name="q10" value="c" data-impact="time:1" data-comment="Apoio limitado, sem estratégia."/>Digo para ele ver uns vídeos e estudar depois.
+            </label>
+            <label class="opt"><input type="radio" name="q10" value="d" data-impact="time:-1" data-comment="Sarcástico; risco de clima tóxico."/>Faço piada para descontrair e deixo assim.
+            </label>
+          </div>
+
+          <!-- 11 -->
+          <div class="q" data-q="11">
+            <h3>11) Se eu perguntar: “Você mente?”, qual é sua resposta?</h3>
+            <label class="opt"><input type="radio" name="q11" value="a" data-impact="honest:3,etica:2" data-comment="Transparência madura; reconhece limites humanos."/>Raramente, e quando erro, corrijo e assumo.</label>
+            <label class="opt"><input type="radio" name="q11" value="b" data-impact="honest:0" data-comment="Negação absoluta pouco crível (pegadinha)."/>Nunca, de jeito nenhum.</label>
+            <label class="opt"><input type="radio" name="q11" value="c" data-impact="honest:-2,etica:-2" data-flag="bad:Baixa ética declarada." data-comment="Normaliza falta de ética."/>Minto quando é vantajoso.
+            </label>
+            <label class="opt"><input type="radio" name="q11" value="d" data-impact="honest:1" data-comment="Evasivo; atenção à consistência."/>Prefiro não responder.
+            </label>
+          </div>
+
+          <!-- 12 -->
+          <div class="q" data-q="12">
+            <h3>12) Quando alguém te critica, qual é sua primeira reação emocional?</h3>
+            <label class="opt"><input type="radio" name="q12" value="a" data-impact="emocional:3,aprend:1" data-comment="Inteligência emocional e abertura."/>Escuto, respiro e avalio o que posso melhorar.</label>
+            <label class="opt"><input type="radio" name="q12" value="b" data-impact="emocional:1" data-comment="Reação comum; comedida."/>Fico chateado, mas tento entender.
+            </label>
+            <label class="opt"><input type="radio" name="q12" value="c" data-impact="emocional:-2" data-flag="warn:Defensividade elevada." data-comment="Defensivo; pode gerar conflito."/>Respondo na hora para me defender.
+            </label>
+            <label class="opt"><input type="radio" name="q12" value="d" data-impact="emocional:-1" data-comment="Evita retorno; pode travar evolução."/>Ignoro e sigo em frente.
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Cultura & Propósito</h2>
+
+          <!-- 13 -->
+          <div class="q" data-q="13">
+            <h3>13) O que te motiva a sair de casa para trabalhar todos os dias?</h3>
+            <label class="opt"><input type="radio" name="q13" value="a" data-impact="cultura:2,vendas:1" data-comment="Motivação intrínseca + conquista."/>Crescer, aprender e bater metas.</label>
+            <label class="opt"><input type="radio" name="q13" value="b" data-impact="cultura:1" data-comment="Motivação válida, genérica."/>Receber meu salário em dia.</label>
+            <label class="opt"><input type="radio" name="q13" value="c" data-impact="cultura:2,cliente:1" data-comment="Foco em impacto e pessoas."/>Fazer diferença na experiência dos clientes.</label>
+            <label class="opt"><input type="radio" name="q13" value="d" data-impact="cultura:0" data-comment="Baixa energia/engajamento."/>Nada específico; só cumprir tabela.
+            </label>
+          </div>
+
+          <!-- 14 -->
+          <div class="q" data-q="14">
+            <h3>14) Por que escolheu a Chilli Beans e não outra empresa?</h3>
+            <label class="opt"><input type="radio" name="q14" value="a" data-impact="cultura:3" data-comment="Alinhamento com marca e lifestyle."/>Identifico com a marca, estilo e cultura de atitude.</label>
+            <label class="opt"><input type="radio" name="q14" value="b" data-impact="cultura:1" data-comment="Razões práticas; ok."/>Fica perto de casa/horários.
+            </label>
+            <label class="opt"><input type="radio" name="q14" value="c" data-impact="cultura:2,vendas:1" data-comment="Atrai metas/desafio (com equilíbrio)."/>Gosto de desafios e metas agressivas.
+            </label>
+            <label class="opt"><input type="radio" name="q14" value="d" data-impact="cultura:0" data-comment="Baixa pesquisa sobre a empresa."/>Foi a vaga que apareceu.
+            </label>
+          </div>
+
+          <!-- 15 -->
+          <div class="q" data-q="15">
+            <h3>15) Se fosse gerente por um dia, que mudança faria imediatamente?</h3>
+            <label class="opt"><input type="radio" name="q15" value="a" data-impact="cultura:2,vendas:2,cliente:1" data-comment="Ação pragmática pró-vendas e experiência."/>Organizar turnos/fluxo e treinar abordagem no salão.</label>
+            <label class="opt"><input type="radio" name="q15" value="b" data-impact="cultura:1" data-comment="Mudança cosmética; baixo impacto."/>Trocar a vitrine por algo mais colorido.
+            </label>
+            <label class="opt"><input type="radio" name="q15" value="c" data-impact="cultura:2,time:1" data-comment="Foco em gente/processo."/>Feedbacks rápidos diários e metas visíveis.
+            </label>
+            <label class="opt"><input type="radio" name="q15" value="d" data-impact="cultura:0" data-comment="Sem visão de gestão."/>Nada; aguardaria orientações.
+            </label>
+          </div>
+        </div>
+     
+      
+      <div class="actions">
+        <button type="button" id="btnProfile">Gerar Perfil</button>
+        <button type="reset" class="secondary">Limpar</button>
+        <button type="button" class="secondary" onclick="window.print()">Salvar/Imprimir PDF</button>
+      </div>
+    </form>
+
+    <div id="result" class="result"></div>
+
+    <p class="footer-note">Observação: Este roteiro é um apoio à decisão. Use em conjunto com referências, período de experiência e acompanhamento em loja.</p>
+  </div>
+
+  <script>
+    const TRAITS = {
+      honest: 'Honestidade & Transparência',
+      etica: 'Ética & Conformidade',
+      time: 'Trabalho em Equipe',
+      cliente: 'Foco no Cliente',
+      vendas: 'Vendas & Proatividade',
+      emocional: 'Inteligência Emocional',
+      cultura: 'Fit com Cultura Chilli',
+      aprend: 'Aprendizado Contínuo',
+      tempo: 'Gestão de Tempo'
+    };
+
+    function parseImpact(str){
+      const bag={};
+      if(!str) return bag;
+      str.split(',').forEach(kv=>{
+        const [k,v]=kv.split(':');
+        const key=k.trim();
+        const val=parseInt(v,10)||0;
+        bag[key]=(bag[key]||0)+val;
+      });
+      return bag;
+    }
+
+    function clamp(n,min,max){return Math.max(min,Math.min(max,n));}
+    function scoreToPct(value){ return clamp(Math.round(((value+3)/12)*100),0,100); }
+
+    function summarize(overall){
+      const msgs=[];
+      const g = k=>overall[k]||0;
+      if(g('etica')<2||g('honest')<2) msgs.push({type:'bad',text:'Risco ético/ honestidade — verificar referências e consistência de relatos.'});
+      if(g('emocional')<1) msgs.push({type:'warn',text:'Defensividade a feedback — observar em treinamento inicial.'});
+      if(g('vendas')>=4 && g('cliente')>=3) msgs.push({type:'good',text:'Potencial forte em vendas com boa experiência de cliente.'});
+      if(g('time')>=3) msgs.push({type:'good',text:'Colaboração e espírito de equipe acima da média.'});
+      if(g('cultura')>=4) msgs.push({type:'good',text:'Alinhamento claro com a cultura Chilli Beans.'});
+      if(msgs.length===0) msgs.push({type:'warn',text:'Perfil neutro — aprofundar com dinâmicas ou teste prático de vendas.'});
+      return msgs;
+    }
+
+    function renderBar(name,val){
+      const pct = scoreToPct(val);
+      return `<div class="meter"><div class="muted">${name}</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+    }
+
+    function recommendation(o){
+      const g = k=>o[k]||0;
+      if(g('etica')<=0 || g('honest')<=0) return '<p><b>Não recomendado agora</b> — Sinais de risco ético/honestidade.</p>';
+      if(g('cultura')>=5 && g('vendas')>=4 && g('cliente')>=3) return '<p><b>Recomendado (Alto Fit)</b> — Forte alinhamento com cultura Chilli, vendas e experiência.</p>';
+      if(g('emocional')<1) return '<p><b>Recomendado com ressalvas</b> — Desenvolver inteligência emocional no onboarding.</p>';
+      if(g('time')<1) return '<p><b>Recomendado com ressalvas</b> — Trabalhar colaboração e rotina de loja.</p>';
+      return '<p><b>Recomendado</b> — Bom potencial geral. Confirmar com referência e dia de teste em loja.</p>';
+    }
+
+    function buildProfile(){
+      const form=document.getElementById('form');
+      const answers=[...form.querySelectorAll('.q')].map(box=>{
+        const qNum=box.dataset.q;
+        const checked=box.querySelector('input[type=radio]:checked');
+        return {q:qNum,sel:checked};
+      });
+
+      const unanswered=answers.filter(a=>!a.sel);
+      const btn=document.getElementById('btnProfile');
+      btn.disabled=true; setTimeout(()=>btn.disabled=false,600);
+      if(unanswered.length){ alert('Responda todas as perguntas: '+unanswered.map(a=>a.q).join(', ')); return; }
+
+      const overall={}; const flags=[]; const perQ=[];
+      answers.forEach(({q,sel})=>{
+        const imp=parseImpact(sel?.dataset.impact||'');
+        Object.entries(imp).forEach(([k,v])=>{ overall[k]=(overall[k]||0)+v; });
+        const flag=sel?.dataset.flag;
+        if(flag){ const [typ,...rest]=flag.split(':'); flags.push({type:typ,text:rest.join(':')}); }
+        perQ.push({ q, choice: sel?.value, comment: sel?.dataset.comment||'', impacts: imp });
+      });
+
+      const res=document.getElementById('result');
+      const scoreHtml = Object.keys(TRAITS).map(k=>renderBar(TRAITS[k], overall[k]||0)).join('');
+      const flagsHtml = flags.map(f=>`<div class="flag ${f.type}"><strong>${f.type==='bad'?'⚠️':f.type==='warn'?'🟡':'✅'}</strong> ${f.text}</div>`).join('');
+      const summary=summarize(overall);
+      const summaryHtml = summary.map(s=>`<div class="flag ${s.type}"><strong>${s.type==='bad'?'🚩':s.type==='warn'?'🟨':'🟢'}</strong> ${s.text}</div>`).join('');
+      const perQHtml = perQ.sort((a,b)=>parseInt(a.q)-parseInt(b.q)).map(e=>{
+        const impList = Object.entries(e.impacts).map(([k,v])=>`<span class="pill">${TRAITS[k]}: ${v>0?'+':''}${v}</span>`).join(' ');
+        return `<div class="entry"><div class="muted">Pergunta ${e.q}</div><div><b>Leitura:</b> ${e.comment}</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${impList||'<span class="pill">Sem impacto</span>'}</div></div>`
+      }).join('');
+
+      res.innerHTML = `
+        <div class="card">
+          <h2>📊 Resumo de Perfil</h2>
+          <div class="score-grid">${scoreHtml}</div>
+          <div style="margin-top:12px" class="grid">
+            <div class="card" style="background:#121219"><h3>Insights & Alertas</h3>${summaryHtml||'<div class="muted">Sem observações.</div>'}${flagsHtml?('<div style="margin-top:10px">'+flagsHtml+'</div>'):''}</div>
+            <div class="card" style="background:#121219"><h3>Recomendação</h3>${recommendation(overall)}</div>
+          </div>
+          <div class="per-q"><h3>🧠 Interpretação por Pergunta</h3>${perQHtml}</div>
+        </div>`;
+      res.scrollIntoView({behavior:'smooth'});
+    }
+
+    document.getElementById('btnProfile').addEventListener('click', buildProfile);
+  </script>
+</body>
+</html>
